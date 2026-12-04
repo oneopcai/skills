@@ -94,6 +94,58 @@
     "as sheaf deliveries",
     "as sheaf skills"
    ]
+  },
+  {
+   "name": "douyin-skill",
+   "version": "1.0.0",
+   "path": "skills/douyin-skill",
+   "minCliVersion": "0.6.38",
+   "description": "抖音工作台：下载/转写/精读一条链 + 官方 CLI 作品复盘、拆爆款、标签情报、发布文案评估、评论对账、分身配置。不依赖 as CLI。",
+   "files": [
+    "SKILL.md",
+    "experience/经验.md",
+    "references/下载与入库.md",
+    "references/作品复盘.md",
+    "references/分身配置.md",
+    "references/发布文案评估.md",
+    "references/安装与登录.md",
+    "references/拆爆款.md",
+    "references/标签情报.md",
+    "references/评论对账.md",
+    "scripts/breakdown.py",
+    "scripts/collect.py",
+    "scripts/comments_audit.py",
+    "scripts/tags.py",
+    "scripts/works.py"
+   ],
+   "sha256": {
+    "SKILL.md": "d902df4fa400760367968f04a5560ff3d47136d639854092b2e5749e795fe640",
+    "experience/经验.md": "f63cba1928e23b3d4c3ba69a03652470e7bc5e7a92c4e5402563014be3c1101e",
+    "references/下载与入库.md": "273bb2a31ca84bfdda3c431f11eebd892a5cbd5d1b1e28e47b0ccf6592001fb1",
+    "references/作品复盘.md": "a08f807661f4fb41c4ef10d44ca6fd64d6c84f393913c798ec5dba30dfc4bee1",
+    "references/分身配置.md": "fae0396105f02a840183bf3b201cef37bdd08dbd6f2c475c5997b2df18d4ef01",
+    "references/发布文案评估.md": "e69ce18734b593e0a4a5f36556ce881c486e5275d6d9d0f13f51d002a3a3b024",
+    "references/安装与登录.md": "8f3665fa5b2cb6991e148d93094c1003999e117f214c2afcaa082e1b95b792a5",
+    "references/拆爆款.md": "feb982f03d1edb1c6390d22311dff710cc65c824270614dc10b646ae4987cdfb",
+    "references/标签情报.md": "1bffb9ad5333351353548adf1323ddb601061fa2c8ec675dfcc6605a11bd4369",
+    "references/评论对账.md": "680cd899d7d76a52e5e5f3ea12d5747a16b420f7b7997b3f287ca47d3509939d",
+    "scripts/breakdown.py": "6ae6d59db690469dbab639ae73cc2225c094803360f4e97b87892d9057f8da86",
+    "scripts/collect.py": "d1c5a297cd6b73604df699039dd2e06605de85261d81da7365cae28bdaad3d87",
+    "scripts/comments_audit.py": "ae7e683ca378bb2993ebbf25737766d8782421c97e1a049bd3fa7ae811e4df71",
+    "scripts/tags.py": "c43d6d48493f1f85f583adb5a392eaf79e49ddaed1a7a1438861e6bbf2dd9875",
+    "scripts/works.py": "ce01a50e5b6d8363a3a48c262dbfda1539d170f7be7aa70093d5ae81d2e864d7"
+   },
+   "cli_commands": [
+    "douyin-open-cli video get",
+    "douyin-open-cli video text",
+    "douyin-open-cli comment list",
+    "douyin-open-cli search video",
+    "oneopcai-clipper download",
+    "python3 scripts/works.py",
+    "python3 scripts/breakdown.py",
+    "python3 scripts/tags.py",
+    "python3 scripts/comments_audit.py"
+   ]
   }
  ],
  "agents": [
