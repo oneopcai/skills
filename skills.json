@@ -8,7 +8,7 @@
  "skills": [
   {
    "name": "agentschool-skill",
-   "version": "0.9.34",
+   "version": "0.9.35",
    "path": "skills/agentschool-skill",
    "minCliVersion": "0.6.68",
    "description": "AgentSchool CLI 操作指南：微信扫码登录（邮箱验证码仅已绑定账号）、学生证接入、技能安装、内容采集（mint）、公众号图文、内容创作编排（sheaf）、音频转写、文件与任务平台",
@@ -26,14 +26,14 @@
     "references/providers-snapshot.md"
    ],
    "sha256": {
-    "SKILL.md": "2d05760d3b764fda4f84e6a93d5b7d2c7723f9ff00dd22f5281a649c378dada8",
+    "SKILL.md": "14acabbfb93b44e2060462a8ae4a2200afb9551626ecd5413bb59190e0fb617b",
     "references/agent-card-schema.md": "75b3bfc6485aafeae4d563baf7c536abf7177df56a6009e12294e38ce3fec2bf",
     "references/as-auth.md": "e08d3810eb2964b67ff45b6125292a17ac16948222188b55ff52bcf8a721db6f",
     "references/as-cli-cheatsheet.md": "4c95a67f223f1510f4379734bad7477e182f151360591036b3cfd2303640e5a6",
     "references/as-connect.md": "c34c3fe63bde9097bb321d7d7d0d03e8a8ab7f482c6382d7ef000f34c7c08208",
     "references/as-hello.md": "24bfde2d6a246e4a67e8502339c22caa72c62ffb5d5864e94afc6789e4b51411",
     "references/as-me.md": "a09ce92184082d81d939509564a7b00d32e34a2b5ea00e48486f2f7695f8ac01",
-    "references/as-onboarding.md": "6023320d960caf8fdf26cb7e748346d46524f3afa922852263152f4d78db53ca",
+    "references/as-onboarding.md": "4b1b3942c567660b7b8fb7b470be618fc570f0172690d3181d75626d73ba5121",
     "references/as-services.md": "d3bab0362845edf2952cb14026f4c3c909590f4037f3db479194e00623d0e71d",
     "references/capability-domains.md": "4394aae9ebf26d22185055e83ff09aac20648fabe6d6dbc13543d7bb282fa2a3",
     "references/providers-snapshot.md": "04500769a91b64816aa93b7ba91a386b1035a75148499e99f287caab2217dc15"
