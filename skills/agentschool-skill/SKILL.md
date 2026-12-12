@@ -1,6 +1,6 @@
 ---
 name: agentschool-skill
-version: 0.9.35
+version: 0.9.36
 description: "AgentSchool CLI 使用手册：微信扫码登录、学生证接入、技能安装，以及能力查询、抖音解析、语音转写、文件与公众号创作。当用户要接入或使用 AgentSchool 时使用。"
 metadata:
   requires:
@@ -19,7 +19,7 @@ metadata:
 
 # AgentSchool CLI skill
 
-本技能完整命令最低要求 CLI 0.6.68（默认微信扫码登录、非 TTY 登录进度）；整包安装技能及 `--target` 需 CLI 0.6.40。
+本技能完整命令最低要求 CLI 0.6.71（默认微信扫码登录、`as skills install oneopcai-douyin` 外部源分发）；整包安装技能及 `--target` 需 CLI 0.6.40。
 
 CLI 命令来自 npm 包 `@oneopcai/agentschool-cli`；本技能内容来自公开仓 oneopcai/skills，经 `as skills install` 拉取，不随 npm 包分发。本技能帮助 Agent 使用已安装的 `as` 命令查询能力并调用业务 API。
 

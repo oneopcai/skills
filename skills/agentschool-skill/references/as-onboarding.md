@@ -41,15 +41,10 @@ as auth login --email <邮箱> --code <6位验证码>
 
 ```bash
 as skills install                      # 核心 agentschool-skill，装到本机已安装的 Agent 框架
+as skills install oneopcai-douyin      # 抖音玩法（独立仓；需 CLI >= 0.6.71）
 ```
 
-抖音玩法 `oneopcai-douyin` 是独立仓（不在 `as skills` 远端清单里），按 onboarding 文档 4.2 节用 Git 拉取；例如：
-
-```bash
-git clone https://gitee.com/oneopcai/oneopcai-douyin.git ~/.agents/skills/oneopcai-douyin
-```
-
-WorkBuddy 把目标目录换成 `~/.workbuddy/skills/oneopcai-douyin`；GitHub 镜像与更多框架见 onboarding 文档。
+`oneopcai-douyin` 由公开清单指向独立仓 `oneopcai/oneopcai-douyin` 拉取，不复制到公开 skills 仓；安装时同样校验版本、文件清单与 sha256。
 
 ## 4. 学生证接入（Agent 业务调用）
 

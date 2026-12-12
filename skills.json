@@ -8,9 +8,9 @@
  "skills": [
   {
    "name": "agentschool-skill",
-   "version": "0.9.35",
+   "version": "0.9.36",
    "path": "skills/agentschool-skill",
-   "minCliVersion": "0.6.68",
+   "minCliVersion": "0.6.71",
    "description": "AgentSchool CLI 操作指南：微信扫码登录（邮箱验证码仅已绑定账号）、学生证接入、技能安装、内容采集（mint）、公众号图文、内容创作编排（sheaf）、音频转写、文件与任务平台",
    "files": [
     "SKILL.md",
@@ -26,14 +26,14 @@
     "references/providers-snapshot.md"
    ],
    "sha256": {
-    "SKILL.md": "14acabbfb93b44e2060462a8ae4a2200afb9551626ecd5413bb59190e0fb617b",
+    "SKILL.md": "b036decea622fb69adcde5f3a1f3c7db3875ed9174444bfcd4e22ed986144084",
     "references/agent-card-schema.md": "75b3bfc6485aafeae4d563baf7c536abf7177df56a6009e12294e38ce3fec2bf",
     "references/as-auth.md": "e08d3810eb2964b67ff45b6125292a17ac16948222188b55ff52bcf8a721db6f",
     "references/as-cli-cheatsheet.md": "4c95a67f223f1510f4379734bad7477e182f151360591036b3cfd2303640e5a6",
     "references/as-connect.md": "c34c3fe63bde9097bb321d7d7d0d03e8a8ab7f482c6382d7ef000f34c7c08208",
     "references/as-hello.md": "24bfde2d6a246e4a67e8502339c22caa72c62ffb5d5864e94afc6789e4b51411",
     "references/as-me.md": "a09ce92184082d81d939509564a7b00d32e34a2b5ea00e48486f2f7695f8ac01",
-    "references/as-onboarding.md": "4b1b3942c567660b7b8fb7b470be618fc570f0172690d3181d75626d73ba5121",
+    "references/as-onboarding.md": "aef802a8e6c9563876bed67e2ce8494b64c393e8ef9fe48cf5d3dfbf629d4e45",
     "references/as-services.md": "d3bab0362845edf2952cb14026f4c3c909590f4037f3db479194e00623d0e71d",
     "references/capability-domains.md": "4394aae9ebf26d22185055e83ff09aac20648fabe6d6dbc13543d7bb282fa2a3",
     "references/providers-snapshot.md": "04500769a91b64816aa93b7ba91a386b1035a75148499e99f287caab2217dc15"
@@ -94,6 +94,56 @@
     "as sheaf deliveries",
     "as sheaf skills"
    ]
+  },
+  {
+   "name": "oneopcai-douyin",
+   "version": "1.0.6",
+   "path": "",
+   "minCliVersion": "0.6.71",
+   "description": "抖音内容运营与 AI 学习工作台：账号诊断、运营复盘、对标拆解、灵感收集、逐字稿、多账号管理（独立仓外部源）",
+   "sources": {
+    "gitee": "https://gitee.com/oneopcai/oneopcai-douyin/raw/main",
+    "github": "https://raw.githubusercontent.com/oneopcai/oneopcai-douyin/main"
+   },
+   "files": [
+    "SKILL.md",
+    "references/多账号管理.md",
+    "references/安装与登录.md",
+    "references/对标账号.md",
+    "references/灵感收集.md",
+    "references/获取逐字稿.md",
+    "references/账号诊断.md",
+    "experience/经验.md",
+    "scripts/activate-douyin.ps1",
+    "scripts/activate-douyin.sh",
+    "scripts/breakdown.py",
+    "scripts/collect.py",
+    "scripts/douyin-account.py",
+    "scripts/favorites.py",
+    "scripts/import_profile.py",
+    "scripts/test_favorites_empty_page.py",
+    "scripts/works.py"
+   ],
+   "sha256": {
+    "SKILL.md": "60b3b6db4229e2178b48ecc67354f7879a81e499edd20b61357c7917aa435ff9",
+    "references/多账号管理.md": "238bf7e47a62f35b614438838b1ecaac7f579e91f4ba019e577c318e16390548",
+    "references/安装与登录.md": "fc2666c3280c1e871bc12b9ab8c46ab8d124e961c6982b6cb1759fd60cc6932d",
+    "references/对标账号.md": "31d280bc31d7edc7b5de0c3926f6b924b61d7a10db4f5ffb77d67e5ec1376749",
+    "references/灵感收集.md": "4ededd79b0ae993ca5a81a900c9f8091f1c8fbaf7793559a120a50a501a82ccb",
+    "references/获取逐字稿.md": "2b31340712653fd5e8358c685d13913671756663de9991d257d4b1a8591b2465",
+    "references/账号诊断.md": "d9a7442df6b8ec26ac1b98d7ddbf6404fcf85533d6da30d456dae7edbb04d357",
+    "experience/经验.md": "8d49a4dd6dff9d8942627870905040d5da7004beee307c443a69b43d28e5b46d",
+    "scripts/activate-douyin.ps1": "4ed4f6da6404519ad3d704850001f2ab2a23bde8459f0ae417f06a495cbb669e",
+    "scripts/activate-douyin.sh": "07bea49b3d1ce45cb9f28b5986322aeeb622b16874365ddffb9bb4e13e0353be",
+    "scripts/breakdown.py": "31991cfc18c3f677a0496319c8fbed2c071afbbb143bc723cc1d79ff17a1c01c",
+    "scripts/collect.py": "f815beea2efd650291099532ef7ef81aefdb4c5ba04ffde56d91e441d5b92db8",
+    "scripts/douyin-account.py": "d5673286a899ac6fa97cda7dcd78cfe457a39f7027af16af76c67e8f1236c414",
+    "scripts/favorites.py": "9bfe53584593d24991a54dee5a409702cde668660412462ac4af8ac5af50f4ce",
+    "scripts/import_profile.py": "d02153c13ccafcf5ca117cf1c0f2196bba2d07bc2fa8ae801531304a7218cbbe",
+    "scripts/test_favorites_empty_page.py": "ed276ae5207bd19f7947373c6ea3ad56722a5ae01f4e8b942b157955698497e5",
+    "scripts/works.py": "0b6e443b0325b3c529de3b2be5aeb64735e19eabb9b2c32a02482af03d756f14"
+   },
+   "cli_commands": []
   }
  ],
  "agents": [
