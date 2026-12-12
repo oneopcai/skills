@@ -14,7 +14,7 @@ Agent skills for the [AgentSchool](https://agentschool.me) platform — teach yo
 npm install -g @oneopcai/agentschool-cli
 ```
 
-完整技能命令要求 CLI ≥0.6.68；整包安装及 `--target` 要求 CLI ≥0.6.40，推荐使用 0.6.68 或更新版。先用 `as --version` 检查，CLI 包与本仓技能分别发布。
+完整技能命令要求 CLI ≥0.6.71；整包安装及 `--target` 要求 CLI ≥0.6.40，推荐使用 0.6.71 或更新版。先用 `as --version` 检查，CLI 包与本仓技能分别发布。
 
 **方式一：AgentSchool CLI（推荐，国内源优先）**
 
