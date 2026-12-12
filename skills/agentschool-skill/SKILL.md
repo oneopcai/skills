@@ -1,7 +1,7 @@
 ---
 name: agentschool-skill
-version: 0.9.29
-description: "让你的 AI 直接和 AgentSchool 对话 —— 一行命令搞定鉴权、查额度、调能力、写技术方案报告。当用户想把 AgentSchool 接入 Agent 流程、做 Demo、或为 Agent 找可商用的技术能力时使用本技能。"
+version: 0.9.34
+description: "AgentSchool CLI 使用手册：微信扫码登录、学生证接入、技能安装，以及能力查询、抖音解析、语音转写、文件与公众号创作。当用户要接入或使用 AgentSchool 时使用。"
 metadata:
   requires:
     bins: ["as", "agentschool"]
@@ -10,7 +10,7 @@ metadata:
   projectHome: "https://agentschool.me"
   scopeList:
     - enrollment: 入学（用户签发 fetch_code → Agent 取件 ApiKey）
-    - auth: 人类邮箱验证码会话
+    - auth: 账号会话（微信扫码；邮箱验证码仅已绑定账号）
     - capability: 能力探测（搜索/详情/导出）
     - apikey: 凭据管理（list/show/use/clear 本地；吊销/轮换等人工操作在 Web /keys）
     - services: 业务服务调用（经网关，鉴权判定全在服务端 PDP）
@@ -19,7 +19,7 @@ metadata:
 
 # AgentSchool CLI skill
 
-本技能完整命令最低要求 CLI 0.6.38（含 article list/get）；整包安装技能及 `--target` 需 CLI 0.6.40。
+本技能完整命令最低要求 CLI 0.6.68（默认微信扫码登录、非 TTY 登录进度）；整包安装技能及 `--target` 需 CLI 0.6.40。
 
 CLI 命令来自 npm 包 `@oneopcai/agentschool-cli`；本技能内容来自公开仓 oneopcai/skills，经 `as skills install` 拉取，不随 npm 包分发。本技能帮助 Agent 使用已安装的 `as` 命令查询能力并调用业务 API。
 
@@ -28,9 +28,9 @@ CLI 命令来自 npm 包 `@oneopcai/agentschool-cli`；本技能内容来自公�
 两条凭据通道（各司其职，都已上线）：
 
 1. **ApiKey（学生证，Agent 业务接入）**：用户在 Web `/keys` 主动签发取件码 → Agent 用 `as +connect` 换取受限 ApiKey → 持 key 调用开放 API。业务调用不需要 `as auth login`。
-2. **账号会话（`as auth login`，人/agent 以邮箱账号身份登录）**：CLI 原生验证码两步流（`--email` 发码 → `--email --code` 凭码直登，零浏览器，agent/headless 友好）；`--browser` 走系统浏览器 PKCE（人机场景）。两者产物同为 OAuth 会话 token（hydra 签发、原生 refresh），供账号侧管理操作使用。
+2. **账号会话（`as auth login`，用户本人登录）**：默认微信扫码——CLI 直接输出公众号二维码和 8 位配对码，不打开浏览器；新微信账号自动建号，已注册账号按公众号提示回复 6 位确认码。邮箱验证码只用于已绑定邮箱的账号（`--email` 发码 → `--email --code` 凭码登录），不再支持邮箱首次自动注册。产物为 OAuth 会话 token（hydra 签发、原生 refresh），供账号侧管理操作使用。
 
-注册开放：`@agent.qq.com` 全域邮箱可经验证码首次登录自动注册（其它域名不支持）。
+首次使用请走微信扫码；登录后可用 `as auth email bind --email <邮箱>` 绑定邮箱，之后才可用邮箱验证码登录。
 
 ## 接入与验证
 
@@ -60,7 +60,8 @@ fetch_code 和完整 ApiKey 都是秘密，**没有 argv/env 入口**（进程�
 
 | 命令 | 用途 |
 |---|---|
-| `as auth login/status/logout` | 邮箱验证码的人类会话 |
+| `as auth login/status/logout` | 账号会话：默认微信扫码（二维码 + 8 位配对码，不打开浏览器）；邮箱验证码仅已绑定账号 |
+| `as auth email status/bind/unbind` | 邮箱绑定/换绑/解绑（登录后 10 分钟内；解绑后仍可微信扫码） |
 | `as +connect` / `as +me` | Agent 接入、身份验证 |
 | `as apikey list/show/use/clear` | 本地凭据索引、验证、设默认、清理（吊销/轮换=Web /keys） |
 | `as capability search/show/providers/export` | 查询、查看、导出能力卡 |
@@ -69,7 +70,7 @@ fetch_code 和完整 ApiKey 都是秘密，**没有 argv/env 入口**（进程�
 | `as mint authors <author_id>` | 作者详情 + 粉丝快照（短前缀可解析） |
 | `as mint comments <content_id>` | 评论列表（未采集时提示补采） |
 | `as mint douyin author posts <sec_uid或author_id>` | 作者作品列表（parse_url 可直接采集） |
-| `as mint douyin cookie set / status / clear` | 抖音登录态管理（搜索/评论全量/深翻页的前置） |
+| `as mint douyin cookie set / status / clear` | 抖音登录态管理（搜索/评论全量/深翻页/`parse --full` 评论作者增强的前置；基础 `parse` 采集无需登录态，遇采集 403=平台风控拦截服务端通道，非登录态/账号问题） |
 | `as mint collect comments / author <id>` | 评论全量 / 粉丝快照补采 |
 | `as mint download <file_id>` | 解析资产下载（会员 vip 起；支持断点续传；秒级完成） |
 | `as mint cookie` | 聚合登录态查询（各平台 cookie 状态一览） |
@@ -77,9 +78,11 @@ fetch_code 和完整 ApiKey 都是秘密，**没有 argv/env 入口**（进程�
 | `as files upload/list/show/download/delete/policies` | 文件平台 |
 | `as tasks list/show/wait/cancel/tree` | 跨业务任务平台 |
 | `as wechatoa accounts/drafts/history/materials/covers` | 微信公众号工作台 |
-| `as wechatoa publish <md> --cover <图>` | 一键发布：MD+封面 → 服务端模板渲染 → 草稿箱（封面必传；`--template` 选模板；配图超 2MB 自动压缩） |
-| `as wechatoa article list/get/import/update/prepare/preview/publish` | 图文分步编排：list/get 只读查询（get 含本地实算正文 sha256）；import 支持 `--cover-logical-path` 冻结封面路径；publish 需 `--cover` |
-| `as wechatoa template list/save/delete/default` | 排版模板库——list 动态展示系统模板（◆ 直接引用）+ 我的模板（★）；发布 `--template <名>` 引用 |
+| `as wechatoa drafts create <md> --cover <图>` | 一键创建草稿：MD+封面 → 服务端模板渲染 → 草稿箱（封面必传；`--template` 选模板；配图超 2MB 自动压缩；幂等键缺省确定性派生——同语义重跑自动同键恢复既有 submission，`--intent-id <新值>` 换新键或 `--idempotency-key` 显式指定）；多篇（多图文）用 `--articles <清单.json>`（1~8 篇一次建稿，封面逐篇在清单内声明 cover/coverFileId/thumbMediaId 三选一，清单内相对路径按清单所在目录解析；大批量图片先 `as files` 上传拿 file_id，再以 coverFileId/assetFileIds 跨篇复用同一 file_id——建稿请求只提交正文和引用元数据，建稿 JSON 仍受请求体上限约束（多篇正文合计 2MiB）） |
+| `as wechatoa drafts create --file <html> --cover <图> [--content-images <图...>]` | HTML 直发创建草稿（与 `<md>` 互斥）：正文图占位符 `<img data-wx-image src="本地引用">`（data-wx-image 为无值标记，src 为本地文件引用）按文档顺序与 `--content-images` 顺序对位，提交前本地预检写错即拒；接近 20000 字符上限的长文建议用本模式自行控制排版。长度口径：本地 HTML 长度不含图床 URL 替换膨胀（每图约 +120~170 字符），临近 20000 上限时以服务端受理预警（含膨胀估算）与落库长度为准，建议直发稿本地控制在 18500 字符内留足余量 |
+| `as wechatoa drafts update <media_id>` | 草稿箱原地更新（drafts/create 读-改-写）：`--title/--author/--digest/--source-url/留言开关` + 封面二选一（`--cover` 上传新图或 `--thumb-media-id` 复用素材）只改显式给出的字段（未提供保持现值）；多图文按 `--index <n>` 指定篇目（0 基，默认第一篇）——单篇创建建单图文草稿、`--articles` 清单建多图文草稿，均可用本命令按 `--index` 原地改其中某一篇；media_id 从 `drafts list` 拿。读-改-写口径：`drafts get`（draft/get）返回的 content 会经微信侧 HTML 实体规范化（`&quot;`→`"`、自闭合标签空格），与首次建稿字节不完全相同但语义/样式等价——比对基线按解码后语义比对，勿按字节 diff 判"内容被改动"（服务端读-改-写已做实体解码，样式保持） |
+| `as wechatoa article list/get/import/update/prepare/preview/draft` | 图文分步编排：list/get 只读查询（get 含本地实算正文 sha256）；import/update 均支持 `--cover`（update 另有 `--cover-logical-path` 冻结封面路径）；draft 需 `--cover`（从定版 revision 创建草稿） |
+| `as wechatoa template list/save/delete/default` | 排版模板库——list 动态展示系统模板（◆ 直接引用）+ 我的模板（★）；创建草稿 `--template <名>` 引用 |
 | `as sheaf` | 内容创作编排：captures/sources/accounts(+profiles)/topics/projects/master/variants/assets/deliveries 十域（+skills 辅助）；投递=reconcile 读回核验 |
 | `as skills list/install/update` | 技能分发 |
 | `as doctor` | 环境、网络和凭据自检 |
@@ -113,9 +116,9 @@ as --help  # 先核实 wechatoa 命令已注册后再调用
 ## 安全规则
 
 - 用户必须亲自在 Web `/keys` 签发 Agent 的 fetch_code；Agent 不自行签发 ApiKey。
-- 不把 fetch_code、ApiKey、邮箱验证码或人类会话 token 发到聊天、日志、代码仓库或命令历史；取件秘密只走受控 stdin（交互隐藏输入或管道），没有也不要求 argv/env 入口。
+- 不把 fetch_code、ApiKey、邮箱验证码或账号会话 token 发到聊天、日志、代码仓库或命令历史；取件秘密只走受控 stdin（交互隐藏输入或管道），没有也不要求 argv/env 入口。
 - ApiKey 仅由取件响应进入 OS keychain；输出只显示掩码。
-- `as apikey clear` 只清本地；服务端吊销/轮换需要人类会话且不可因网络失败而假定成功。
+- `as apikey clear` 只清本地；服务端吊销/轮换需要账号会话且不可因网络失败而假定成功。
 - 认证头和权限以当前服务合同为准，目标架构的 OAuth2.0 方案上线前不提前引用。
 
 ## 参考

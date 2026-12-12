@@ -46,7 +46,7 @@ printf '<取件码>' | as +connect
 
 - `AGENTSCHOOL_API_KEY`（合法 `ask_` 形态）= headless/CI 注入模式；与显式选择（`--agent-name`/`AGENTSCHOOL_CREDENTIAL_ID`）同时存在时**报冲突**，要求二选一，不静默覆盖。
 - keychain 凭据绑定签发时的受信 origin：切换 `AS_API_BASE` 后不自动复用另一环境的学生证，需在目标环境重新接入。
-- `credential_id` 精确命中或 `client_label` 唯一命中才可用；零命中报错（不回退人类会话或另一张证）、多命中歧义。
+- `credential_id` 精确命中或 `client_label` 唯一命中才可用；零命中报错（不回退账号会话或另一张证）、多命中歧义。
 - 学生证只发 https 目标（本机 localhost/127.x/::1 明文 http 例外）。
 
 ## 生命周期管理
@@ -57,7 +57,7 @@ as apikey show --credential-id <id>
 as apikey clear
 ```
 
-`revoke`、`rotate`、`sync` 需要人类会话（OAuth），且改服务端状态；遇到 401/403 或网络错误不要删除本地 key，先保留凭据并报告失败原因。`clear` 只清本地存储，不撤销服务端 key。
+`revoke`、`rotate`、`sync` 需要账号会话（OAuth），且改服务端状态；遇到 401/403 或网络错误不要删除本地 key，先保留凭据并报告失败原因。`clear` 只清本地存储，不撤销服务端 key。
 
 ## 当前支持与目标
 
