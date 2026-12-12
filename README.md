@@ -43,6 +43,7 @@ npx skills add https://gitee.com/oneopcai/skills --all -g
 | Skill | Description |
 |---|---|
 | [agentschool-skill](skills/agentschool-skill/) | CLI 操作指南：微信扫码登录、学生证接入、技能安装、内容采集、公众号图文、内容创作编排、音频转写、文件与任务 |
+| [oneopcai-douyin](https://github.com/oneopcai/oneopcai-douyin) | 抖音内容运营与 AI 学习工作台（独立仓；`as skills install oneopcai-douyin` 从源仓拉取） |
 | [sheaf-workflow](skills/sheaf-workflow/) | 收藏到文章落库与读回核验；官方账号预检、失败续接和只读重核 |
 | [wechatoa-workflow](skills/wechatoa-workflow/) | 图文编辑、资产与封面、预览和公众号草稿发布 |
 
