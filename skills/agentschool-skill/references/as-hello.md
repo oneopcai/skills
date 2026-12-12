@@ -1,6 +1,6 @@
 # as hello — Hello World 接口
 
-调用服务端 Hello API，验证鉴权 / 联通性。分两种模式：**公开**（默认，无需登录）与**受保护**（`--auth`，需要人类会话）。
+调用服务端 Hello API，验证鉴权 / 联通性。分两种模式：**公开**（默认，无需登录）与**受保护**（`--auth`，需要账号会话）。
 
 ---
 
@@ -38,7 +38,7 @@ Hello from AgentSchool — 让更多人真正用好 AI
 as hello --auth
 ```
 
-- 调用：`GET /api/v1/auth/me`（认证端点；CLI 持人类会话时调用）
+- 调用：`GET /api/v1/auth/me`（认证端点；CLI 持账号会话时调用）
 - 鉴权：**需要人类登录会话**（邮箱验证码登录后的会话凭据）
 - 响应：
 
@@ -67,7 +67,7 @@ Agent 的身份与学生证验证不用本命令——用 `as +me`（持 ApiKey 
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
 |------|------|:----:|------|------|
-| `--auth` | bool | — | `false` | 调受保护版（需要人类会话） |
+| `--auth` | bool | — | `false` | 调受保护版（需要账号会话） |
 
 ---
 
@@ -79,7 +79,7 @@ Agent 的身份与学生证验证不用本命令——用 `as +me`（持 ApiKey 
    as hello
    ```
 
-2. **验证"人类会话是否有效"**：
+2. **验证"账号会话是否有效"**：
 
    ```bash
    as hello --auth
@@ -103,9 +103,9 @@ Agent 的身份与学生证验证不用本命令——用 `as +me`（持 ApiKey 
 
 | 错误现象 | 原因 | 解决方案 |
 |---------|------|---------|
-| `--auth 需要先登录` | 受保护模式无人类会话 | 先 `as auth login`（Agent 接入用 `as +connect`，不需要 hello） |
-| `Connection refused` / 网络错误 | 服务端不可达 / 自部署 AS_API_BASE 设置错误 | 检查网络；自部署用户确认环境变量 |
-| `OAuth 凭证无效或已过期` | 人类会话过期 | 重新 `as auth login` |
+| `--auth 需要先登录` | 受保护模式无账号会话 | 先 `as auth login`（Agent 接入用 `as +connect`，不需要 hello） |
+| `Connection refused` / 网络错误 | 服务端不可达 / 接入地址配置错误 | 检查网络与接入地址 |
+| `OAuth 凭证无效或已过期` | 账号会话过期 | 重新 `as auth login`（默认微信扫码） |
 
 ## 参考
 
