@@ -1,6 +1,6 @@
 ---
 name: agentschool-skill
-version: 0.9.34
+version: 0.9.35
 description: "AgentSchool CLI 使用手册：微信扫码登录、学生证接入、技能安装，以及能力查询、抖音解析、语音转写、文件与公众号创作。当用户要接入或使用 AgentSchool 时使用。"
 metadata:
   requires:
