@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "description": "第一方二进制工具清单：as tools 依此选择平台资产、校验 SHA-256 并安装；第三方/重型依赖只检测引导，不在此清单自动安装。",
+  "tools": [
+    {
+      "name": "oneopcai-clipper",
+      "version": "0.4.2",
+      "minCliVersion": "0.6.72",
+      "description": "OneOPCAI Clipper Desktop：配合 Chrome 的视频/图文下载、评论导出与账号主页快照（普通注册用户免费）。",
+      "homepage": "https://github.com/oneopcai/desktop",
+      "requires": {
+        "chrome": ">=141"
+      },
+      "nextSteps": [
+        "oneopcai-clipper login",
+        "oneopcai-clipper status"
+      ],
+      "platforms": {
+        "win32-x64": {
+          "sources": {
+            "gitee": "https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-windows-amd64.zip",
+            "github": "https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-windows-amd64.zip"
+          },
+          "sha256": "0b21a99f29daa5a72c6b8d4f24fdd6f081be027113c1a9cf0f6e4cc0b33a850b",
+          "archive": "zip",
+          "executable": "oneopcai-clipper-desktop.exe",
+          "setup": ["setup"],
+          "size": 6413978
+        },
+        "darwin-x64": {
+          "sources": {
+            "gitee": "https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-amd64.zip",
+            "github": "https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-amd64.zip"
+          },
+          "sha256": "0cb500aefd502ec44a696504ab9eeed461c7aa2b270cdbeaf4ee45e501e7860f",
+          "archive": "zip",
+          "executable": "oneopcai-clipper-desktop",
+          "setup": ["setup"],
+          "size": 6127526
+        },
+        "darwin-arm64": {
+          "sources": {
+            "gitee": "https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-arm64.zip",
+            "github": "https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-arm64.zip"
+          },
+          "sha256": "9dc3f9ccb681e1a99e30c41f360a14ed9fc28fedca0f14a782a0f19b4bcf1af0",
+          "archive": "zip",
+          "executable": "oneopcai-clipper-desktop",
+          "setup": ["setup"],
+          "size": 5783811
+        },
+        "linux-x64": {
+          "sources": {
+            "gitee": "https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-linux-amd64.zip",
+            "github": "https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-linux-amd64.zip"
+          },
+          "sha256": "83254379bd469e96750bbc457f58c5d92a99ec3990a2c88f9f7667f4ea7f2437",
+          "archive": "zip",
+          "executable": "oneopcai-clipper-desktop",
+          "setup": ["setup"],
+          "size": 6272575
+        }
+      }
+    }
+  ]
+}

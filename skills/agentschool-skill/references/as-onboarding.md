@@ -2,19 +2,9 @@
 
 完整步骤以 [Agent 一键入学](https://docs.agentschool.me/agent-onboarding.md) 为准；本页是 Agent 执行时的速查，不替代该文档。
 
-## 1. 安装 CLI（未装才装）
+## 1. 微信扫码注册/登录
 
-```bash
-as --version
-# 命令不存在时：
-npm install -g @oneopcai/agentschool-cli
-```
-
-需要 Node.js >= 22。安装后提供 `as` 和 `agentschool` 两个命令名。
-
-## 2. 微信扫码注册/登录
-
-微信扫码是唯一注册入口，没有单独的邮箱注册步骤：
+微信扫码是唯一注册入口，没有单独的邮箱注册步骤。未装 CLI 时先打开登录页 https://agentschool.me/auth/login/ 扫码；已装 CLI 时：
 
 ```bash
 as auth login            # 默认微信扫码，不打开浏览器
@@ -37,16 +27,48 @@ as auth login --email <邮箱> --code <6位验证码>
 
 首次使用请走微信扫码；登录后可用 `as auth email bind --email <邮箱>` 绑定邮箱，之后才可用邮箱验证码登录。绑定邮箱需要 Agently Mail 邮箱在可用状态；不绑定不影响微信登录和使用。
 
-## 3. 安装技能
+## 2. 安装 CLI（未装或过低才装）
+
+```bash
+as --version
+# 命令不存在或版本低于 0.6.72 时：
+npm install -g @oneopcai/agentschool-cli
+```
+
+需要 Node.js >= 22。`as tools` 需要 CLI >= 0.6.72，`as skills install oneopcai-douyin` 需要 >= 0.6.71。安装后提供 `as` 和 `agentschool` 两个命令名。
+
+## 3. 安装核心 skill
 
 ```bash
 as skills install                      # 核心 agentschool-skill，装到本机已安装的 Agent 框架
+```
+
+## 4. 安装抖音 skill
+
+```bash
 as skills install oneopcai-douyin      # 抖音玩法（独立仓；需 CLI >= 0.6.71）
 ```
 
 `oneopcai-douyin` 由公开清单指向独立仓 `oneopcai/oneopcai-douyin` 拉取，不复制到公开 skills 仓；安装时同样校验版本、文件清单与 sha256。
 
-## 4. 学生证接入（Agent 业务调用）
+## 5. 安装第一方工具（可选）
+
+`as skills install` 只装 skill，不装二进制工具。第一方桌面工具用 `as tools`（需 CLI >= 0.6.72）：
+
+```bash
+as tools list                              # 远端清单 + 本机状态（--json 机器可读）
+as tools install oneopcai-clipper          # 下载 → SHA-256 校验 → 解压到 ~/.agentschool/tools/<name>/<version>
+as tools install oneopcai-clipper --dry-run  # 只看计划（零下载零写盘）
+as tools update oneopcai-clipper           # 拒绝降级；同版本幂等
+as tools uninstall oneopcai-clipper        # 只删工具文件，不删下载/历史/登录态
+as tools doctor                            # 已安装工具 + Chrome / douyin-open-cli / Python / FFmpeg
+```
+
+安装器不会自动执行 `setup`、不会自动登录、不会改 PATH、不会绕过系统签名/权限提示。安装完成后按输出提示手动运行 `setup`，再运行工具自己的 `login`（如 `oneopcai-clipper login`）。
+
+第三方/重型依赖只检测和引导，不自动安装：`douyin-open-cli`、Chrome、Python、FFmpeg、模型。
+
+## 6. 学生证接入（Agent 业务调用）
 
 业务调用不需要先 `as auth login`；Agent 持用户签发的 ApiKey（学生证）调开放 API：
 
@@ -59,7 +81,7 @@ as skills install oneopcai-douyin      # 抖音玩法（独立仓；需 CLI >= 0
 
    按提示输入 fetch_code 和 Agent 名（隐藏输入，不回显）。CLI 领取前先做存储预检、取件、写 OS keychain，并验证取件返回的精确 credential_id。
 
-   自动化交付走受控 stdin 管道：`printf '<取件码>' | as +connect`（取件码不进 argv/进程列表）。
+   自动化交付：由受控脚本从密钥管理器读取取件码后通过 stdin 管道交给 `as +connect`；不要把取件码写进 shell history、命令行参数、聊天或日志。
 
 3. 验证：
 

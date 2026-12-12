@@ -1,7 +1,7 @@
 ---
 name: agentschool-skill
-version: 0.9.36
-description: "AgentSchool CLI 使用手册：微信扫码登录、学生证接入、技能安装，以及能力查询、抖音解析、语音转写、文件与公众号创作。当用户要接入或使用 AgentSchool 时使用。"
+version: 0.9.37
+description: "AgentSchool CLI 使用手册：微信扫码登录、学生证接入、技能与第一方工具安装，以及能力查询、抖音解析、语音转写、文件与公众号创作。当用户要接入或使用 AgentSchool 时使用。"
 metadata:
   requires:
     bins: ["as", "agentschool"]
@@ -13,13 +13,15 @@ metadata:
     - auth: 账号会话（微信扫码；邮箱验证码仅已绑定账号）
     - capability: 能力探测（搜索/详情/导出）
     - apikey: 凭据管理（list/show/use/clear 本地；吊销/轮换等人工操作在 Web /keys）
+    - skills: 技能分发（as skills install/update/list/remove）
+    - tools: 第一方二进制工具（as tools list/install/update/uninstall/doctor；第三方依赖只检测引导）
     - services: 业务服务调用（经网关，鉴权判定全在服务端 PDP）
     - security: 安全规则（keychain 保存、秘密不进聊天与日志）
 ---
 
 # AgentSchool CLI skill
 
-本技能完整命令最低要求 CLI 0.6.71（默认微信扫码登录、`as skills install oneopcai-douyin` 外部源分发）；整包安装技能及 `--target` 需 CLI 0.6.40。
+本技能完整命令最低要求 CLI 0.6.72（默认微信扫码登录、`as skills install oneopcai-douyin` 外部源分发、`as tools` 第一方工具安装）；整包安装技能及 `--target` 需 CLI 0.6.40。
 
 CLI 命令来自 npm 包 `@oneopcai/agentschool-cli`；本技能内容来自公开仓 oneopcai/skills，经 `as skills install` 拉取，不随 npm 包分发。本技能帮助 Agent 使用已安装的 `as` 命令查询能力并调用业务 API。
 
@@ -85,9 +87,10 @@ fetch_code 和完整 ApiKey 都是秘密，**没有 argv/env 入口**（进程�
 | `as wechatoa template list/save/delete/default` | 排版模板库——list 动态展示系统模板（◆ 直接引用）+ 我的模板（★）；创建草稿 `--template <名>` 引用 |
 | `as sheaf` | 内容创作编排：captures/sources/accounts(+profiles)/topics/projects/master/variants/assets/deliveries 十域（+skills 辅助）；投递=reconcile 读回核验 |
 | `as skills list/install/update` | 技能分发 |
+| `as tools list/install/update/uninstall/doctor` | 第一方二进制工具（首批 `oneopcai-clipper`；下载/SHA-256/解压/本地版本管理；不自动执行 setup/login；第三方依赖只检测引导） |
 | `as doctor` | 环境、网络和凭据自检 |
 
-命令名即唯一写法（不保留历史别名，如 `as skills` 无 `as skill` 单数形式）；遇"未知命令"以 `as --help` 输出为准。公开命令以 `as --help` 实际注册为准：取件没有独立命令（是 `as +connect` 的内部流程），注册/登录也只有 `as auth login` 一个入口；身份命令唯一写法是 `as +me`。取件的自动化交付用 stdin 管道：`printf '<取件码>' | as +connect`。
+命令名即唯一写法（不保留历史别名，如 `as skills` 无 `as skill` 单数形式）；遇"未知命令"以 `as --help` 输出为准。公开命令以 `as --help` 实际注册为准：取件没有独立命令（是 `as +connect` 的内部流程），注册/登录也只有 `as auth login` 一个入口；身份命令唯一写法是 `as +me`。取件的自动化交付由受控脚本从密钥管理器读取后通过 stdin 管道交给 `as +connect`，不要把取件码写进 shell history、命令行参数、聊天或日志。
 
 业务服务的详细参数、错误语义和能力域说明见 [as-services.md](references/as-services.md)、[capability-domains.md](references/capability-domains.md)、[providers-snapshot.md](references/providers-snapshot.md)。能力卡格式见 [agent-card-schema.md](references/agent-card-schema.md)。
 
