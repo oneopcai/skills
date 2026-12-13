@@ -64,7 +64,7 @@ as tools doctor
 
 ## Version compatibility
 
-每个 skill 的版本与适配的最低 CLI 版本记录在 [skills.json](skills.json)。CLI 端 `as skills install` 会自动校验。
+每个 skill 的版本记录在 [skills.json](skills.json)。`minCliVersion` 是可选的「建议最低 CLI 版本」：CLI ≥0.6.72 在当前版本更低时只提示升级、不拦截安装；不要求特定版本的 skill（如 `oneopcai-douyin`）不设门槛。请保持 CLI 为最新版本。
 
 ## Mirrors
 

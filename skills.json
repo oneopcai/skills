@@ -1,6 +1,6 @@
 {
  "version": 1,
- "description": "oneopcai skills 版本清单：as skills install 依此校验 skill 版本与 CLI 最低适配版本，并按 files 清单从公开仓拉取文件；agents=CLI 自动探测安装的框架目录清单（远端可更新，加新框架无需 CLI 发版）",
+ "description": "oneopcai skills 版本清单：as skills install 依此校验 skill 版本并按 files 清单从公开仓拉取文件；minCliVersion 是可选的「建议最低 CLI 版本」——CLI ≥0.6.72 在当前版本更低时只提示升级、不拦截安装，不要求特定版本的 skill 写 \"0.0.0\"（已发布的 CLI ≤0.6.71 把该字段当必填，不能省略）；agents=CLI 自动探测安装的框架目录清单（远端可更新，加新框架无需 CLI 发版）",
  "sources": {
   "gitee": "https://gitee.com/oneopcai/skills/raw/main",
   "github": "https://raw.githubusercontent.com/oneopcai/skills/main"
@@ -33,7 +33,7 @@
     "references/as-connect.md": "c34c3fe63bde9097bb321d7d7d0d03e8a8ab7f482c6382d7ef000f34c7c08208",
     "references/as-hello.md": "24bfde2d6a246e4a67e8502339c22caa72c62ffb5d5864e94afc6789e4b51411",
     "references/as-me.md": "a09ce92184082d81d939509564a7b00d32e34a2b5ea00e48486f2f7695f8ac01",
-    "references/as-onboarding.md": "b04e61f0593c121465937baef16aed8596f96a2c3c22e7d10861e39548319e15",
+    "references/as-onboarding.md": "20d40c37cb776767892d1e3576cc39f54830dafbc35b5afaf3bc9e6c7048d58e",
     "references/as-services.md": "d3bab0362845edf2952cb14026f4c3c909590f4037f3db479194e00623d0e71d",
     "references/capability-domains.md": "4394aae9ebf26d22185055e83ff09aac20648fabe6d6dbc13543d7bb282fa2a3",
     "references/providers-snapshot.md": "04500769a91b64816aa93b7ba91a386b1035a75148499e99f287caab2217dc15"
@@ -99,7 +99,7 @@
    "name": "oneopcai-douyin",
    "version": "1.0.7",
    "path": "",
-   "minCliVersion": "0.6.71",
+   "minCliVersion": "0.0.0",
    "description": "抖音内容运营与 AI 学习工作台：账号诊断、运营复盘、对标拆解、灵感收集、逐字稿、多账号管理（独立仓外部源）",
    "sources": {
     "gitee": "https://gitee.com/oneopcai/oneopcai-douyin/raw/main",

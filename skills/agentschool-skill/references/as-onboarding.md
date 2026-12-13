@@ -35,7 +35,7 @@ as --version
 npm install -g @oneopcai/agentschool-cli
 ```
 
-需要 Node.js >= 22。`as tools` 需要 CLI >= 0.6.72，`as skills install oneopcai-douyin` 需要 >= 0.6.71。安装后提供 `as` 和 `agentschool` 两个命令名。
+需要 Node.js >= 22。`as tools` 需要 CLI >= 0.6.72。安装后提供 `as` 和 `agentschool` 两个命令名。
 
 ## 3. 安装核心 skill
 
@@ -46,7 +46,7 @@ as skills install                      # 核心 agentschool-skill，装到本机
 ## 4. 安装抖音 skill
 
 ```bash
-as skills install oneopcai-douyin      # 抖音玩法（独立仓；需 CLI >= 0.6.71）
+as skills install oneopcai-douyin      # 抖音玩法（独立仓）
 ```
 
 `oneopcai-douyin` 由公开清单指向独立仓 `oneopcai/oneopcai-douyin` 拉取，不复制到公开 skills 仓；安装时同样校验版本、文件清单与 sha256。
