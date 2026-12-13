@@ -129,12 +129,12 @@
     "scripts/works.py"
    ],
    "sha256": {
-    "SKILL.md": "20f2ebc5b4cc13b1308d1d85bbb78141f41debd6ea0ebd62facf6cf9ec7081eb",
+    "SKILL.md": "ca91aef289ff809b3cc571f9b1ba6fd4344f114b712ac75d1a2f769e324ebc8e",
     "references/多账号管理.md": "238bf7e47a62f35b614438838b1ecaac7f579e91f4ba019e577c318e16390548",
     "references/安装与登录.md": "864f08df9131b9cdb0bc2dfd39629f314c23a040a43ba7ce8c500aa6c4fce4ee",
     "references/对标账号.md": "31d280bc31d7edc7b5de0c3926f6b924b61d7a10db4f5ffb77d67e5ec1376749",
     "references/灵感收集.md": "4ededd79b0ae993ca5a81a900c9f8091f1c8fbaf7793559a120a50a501a82ccb",
-    "references/获取逐字稿.md": "2b31340712653fd5e8358c685d13913671756663de9991d257d4b1a8591b2465",
+    "references/获取逐字稿.md": "c42d29f626b31a8f047ffb00a2af3115d77364c3da4c1543ad0ad89773e2a5f1",
     "references/账号诊断.md": "d9a7442df6b8ec26ac1b98d7ddbf6404fcf85533d6da30d456dae7edbb04d357",
     "experience/经验.md": "8d49a4dd6dff9d8942627870905040d5da7004beee307c443a69b43d28e5b46d",
     "scripts/activate-douyin.ps1": "4ed4f6da6404519ad3d704850001f2ab2a23bde8459f0ae417f06a495cbb669e",
