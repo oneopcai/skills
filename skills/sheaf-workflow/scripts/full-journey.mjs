@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url';
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const HASH = /^[0-9a-f]{64}$/i;
+const UPGRADE = 'npm install -g @oneopcai/agentschool-cli@latest';
 const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 export class WorkflowError extends Error {
   constructor(message, code = 1) { super(message); this.code = code; }
@@ -25,9 +26,9 @@ export const usage = `用法：node scripts/full-journey.mjs --account <公众�
   --workdir <dir>        保存 JSON / stderr / exit-code 与冻结材料
   --prepare-only        仅冻结材料；未官方探测、未交稿、未核验，非 synced
   --recheck-delivery-id <uuid>
-                        仅 reconcile；不上传、不 import/update/publish
+                        仅 reconcile；不上传、不 import/update/建稿
   --help / -h           帮助
-依赖：Node >=22、CLI >=0.6.38。微信草稿发布属于独立动作。
+依赖：Node >=22、AgentSchool CLI（请使用最新版本）。微信草稿创建属于独立动作。
 `;
 
 export function parseArgs(argv) {
@@ -83,7 +84,7 @@ export function resolveCliEntry(env = process.env, platform = process.platform) 
     }
   }
   if (unknownLauncher) throw new WorkflowError('PATH 中的 as 启动器无法定位官方 CLI JS 入口；请检查 CLI 安装，拒绝退回 Shell/.cmd 执行');
-  throw new WorkflowError('未找到已安装的 as：需要 CLI >=0.6.38；请把安装目录加入 PATH');
+  throw new WorkflowError(`未找到已安装的 as：请安装 CLI（${UPGRADE}）并把安装目录加入 PATH`);
 }
 
 export function cliInvocation(entry, args) { return { executable: process.execPath, args: [entry, ...args], options: { shell: false } }; }
@@ -121,9 +122,12 @@ export function runJourney(argv, { stderr = process.stderr, stdout = process.std
     const call = cliInvocation(entry, args);
     return spawnSync(call.executable, call.args, { ...call.options, encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024, windowsHide: true });
   };
+  // 只确认 as 能运行并报出版本号（防误认其他同名程序），不按版本号设门槛：
+  // 旧版 as 缺命令时由下面的步骤失败提示升级，版本提醒由 CLI 自己负责。
   const ver = invoke(['--version']);
-  const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec((ver.stdout || '').trim());
-  if (ver.error || ver.status !== 0 || !m || !(+m[1] > 0 || +m[2] > 6 || (+m[2] === 6 && +m[3] >= 38))) throw new WorkflowError('需要 CLI >=0.6.38；当前安装不可用或版本过低');
+  if (ver.error || ver.status !== 0 || !/^v?\d+\.\d+\.\d+$/.test((ver.stdout || '').trim())) {
+    throw new WorkflowError(`当前安装的 as 无法运行或未报出版本号；请重新安装最新版本：${UPGRADE}`);
+  }
   const run = `sheaf-${Date.now()}-${randomUUID().slice(0, 8)}`;
   const workdir = o.workdir ? path.resolve(o.workdir) : fs.mkdtempSync(path.join(os.tmpdir(), `${run}-`));
   fs.mkdirSync(workdir, { recursive: true });
@@ -136,6 +140,9 @@ export function runJourney(argv, { stderr = process.stderr, stdout = process.std
     }
     log(`  原始 JSON / stderr / exit-code 与恢复材料：${workdir}；不重复 import`);
   };
+  // 不设版本门槛：旧版 as 不认识某条命令或选项时，CLI 的报错里带这两个词——这时给出升级出路
+  const unknownToCli = (r) => /未知命令|未知选项/.test(`${r.stderr}${r.stdout}`);
+  const UPGRADE_HINT = `多半不是最新版本，升级后重试：${UPGRADE}`;
   const asj = (tag, args) => {
     const r = invoke(['--json', ...args]);
     const rc = r.error || r.signal ? (r.status || 1) : (r.status ?? 1);
@@ -144,6 +151,7 @@ export function runJourney(argv, { stderr = process.stderr, stdout = process.std
     fs.writeFileSync(path.join(workdir, `${tag}.exit-code`), `${rc}\n`);
     if (rc !== 0) {
       if (r.stderr) log(r.stderr);
+      if (unknownToCli(r)) log(`  当前 as 不认识这条命令或选项：${UPGRADE_HINT}`);
       try {
         const d = JSON.parse(r.stdout);
         log(`✗ status=${d.status ?? '-'} errorCode=${d.errorCode ?? '-'} articleId=${d.articleId ?? '-'}`);
@@ -180,7 +188,9 @@ export function runJourney(argv, { stderr = process.stderr, stdout = process.std
     log(`== sheaf 全旅程开始（workdir=${workdir}） ==`);
     log('0/8 登录与账号自检');
     const identity = invoke(['+me']);
-    if (identity.error || identity.status !== 0) throw new WorkflowError('身份核验失败：先 as +connect；也可能是网络或服务暂不可用');
+    if (identity.error || identity.status !== 0) {
+      throw new WorkflowError(`身份核验失败：先 as +connect；也可能是网络或服务暂不可用${unknownToCli(identity) ? `；当前 as 不认识 +me：${UPGRADE_HINT}` : ''}`);
+    }
     if (!o.prepareOnly) {
       const account = asj('account-verify', ['wechatoa', 'accounts', 'verify', o.account]);
       if (account.ok !== true) throw new WorkflowError(`目标公众号未通过官方连通性预检：reason=${account.reason ?? 'unavailable'} errcode=${account.errcode ?? '-'}；尚未创建内容、上传或交稿；占位号不可用，不自动切号`);

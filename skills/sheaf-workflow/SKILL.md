@@ -1,6 +1,6 @@
 ---
 name: sheaf-workflow
-version: 1.0.11
+version: 1.0.12
 description: "内容创作全旅程 skill —— 从收藏素材到公众号文章落库一条链：收藏→选题→项目→母稿确认→账号稿变体→封面/正文图资产集合→投递意图 prepare→终稿 MD+图集交 wechatoa 文章域（article import）→reconcile 平台读回核验（synced=核验时点事实一致）。当用户要『把这篇素材做成公众号文章』『走一遍 sheaf 创作流程』『从链接到文章』时使用本技能。"
 metadata:
   requires:
@@ -22,11 +22,11 @@ metadata:
 
 # Sheaf 内容创作工作流（收藏 → 公众号文章落库 + 读回核验）
 
-`as sheaf` 命令组来自 CLI `@oneopcai/agentschool-cli`（≥0.6.38；可使用经核验的本地包）。本技能把
+`as sheaf` 命令组来自 CLI `@oneopcai/agentschool-cli`（请使用最新版本；可使用经核验的本地包）。本技能把
 sheaf（内容编排）与 wechatoa（公众号平台）组合成一条完整旅程：**素材进 →
 文章落库+读回核验 synced**，每一步幂等可重试、中断可续。
-发布到微信公众号草稿箱是 wechatoa 侧的独立动作：先 `as wechatoa article prepare
-<articleId>` 生成 revision，再 `as wechatoa article publish <revisionId>`，不在本旅程终点。
+创建微信公众号草稿是 wechatoa 侧的独立动作：先 `as wechatoa article prepare
+<articleId>` 生成 revision，再 `as wechatoa article draft <revisionId>`，不在本旅程终点。
 
 ## 核心概念（先读）
 
@@ -52,7 +52,6 @@ as --json wechatoa accounts verify <accountId> # 必须 ok=true；占位号不�
 as wechatoa article list --limit 20 --offset 0  # 只读列表；JSON 含可见文章 total（可 null）
 ```
 
-完整示例命令最低要求 CLI 0.6.38（含 article list/get）；整包安装及 --target 需 CLI 0.6.40。
 账号预检会访问微信官方接口，超时/限流/IP 白名单故障须恢复后再运行全旅程；不自动切换其他账号。
 
 ## 完整旅程（八步）
@@ -116,8 +115,8 @@ as sheaf variants list --variant-id <variantId> --json   # → 找 id==contentRe
 as files download <coverFileId> --output assets/<原文件名>   # 文件名=原名（logicalPath 对位）
 
 # 8. 交稿 wechatoa 文章域（终稿 MD+图集 → article import 建文+资产上传）→ 回执核对
-#    v2 证据唯一形态=article_receipt（文章创建+资产上传结果；发布状态在
-#    wechatoa 侧查询——as wechatoa article prepare/preview/publish，sheaf 只到核对）
+#    v2 证据唯一形态=article_receipt（文章创建+资产上传结果；草稿状态在
+#    wechatoa 侧查询——as wechatoa article prepare/preview/draft，sheaf 只到核对）
 #    第一个 wechatoa 写操作前：本地实算正文 SHA256 必须等于冻结 contentSha256，
 #    不同即零写退出；图集按完整冻结 logicalPath 对位（不按下标/basename 串配），
 #    同路径不同字节在首写前拒绝，封面兼正文图复用同 assetId
@@ -175,7 +174,7 @@ as sheaf deliveries reconcile --delivery-id <deliveryId> --client-request-id <�
 Agent 宿主执行本工作流时登记到 sheaf（聊天历史不当事实源）：
 
 ```bash
-as sheaf skills run --skill-id sheaf-workflow --manifest-version 1.0.11 \
+as sheaf skills run --skill-id sheaf-workflow --manifest-version 1.0.12 \
   --host <宿主名> --external-run-id <宿主run ID> --input-ref project:<projectId> --json
 # 每步完成后：
 as sheaf skills report --run-id <runId> --step-id <stepId> --attempt-index 1 \

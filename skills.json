@@ -40,6 +40,8 @@
     "references/providers-snapshot.md": "04500769a91b64816aa93b7ba91a386b1035a75148499e99f287caab2217dc15"
    },
    "cli_commands": [
+    "as skills",
+    "as tools",
     "as wechatoa drafts create",
     "as wechatoa article",
     "as wechatoa template",
@@ -54,27 +56,26 @@
   },
   {
    "name": "wechatoa-workflow",
-   "version": "1.2.5",
+   "version": "1.2.7",
    "path": "skills/wechatoa-workflow",
    "minCliVersion": "0.6.38",
-   "description": "公众号图文文章工作流：MD+assets 配图 → article import(--cover)/prepare/preview/publish 五命令一条链（压缩定版/幂等发布/失败处置）",
+   "description": "公众号图文工作流：标准含图 Markdown + 封面 → as wechatoa drafts create 一键建草稿；需要分步编辑、预览、定版时用 as wechatoa article 命令组（配图超限自动压缩、幂等、失败处置）",
    "files": [
     "SKILL.md"
    ],
    "sha256": {
-    "SKILL.md": "cb9228e2db14d62a175792bd6c13963f0d4ba186704c29550827ceba99f85313"
+    "SKILL.md": "7c63cd0c348ff205fcd565b30a3c033fd0a14805b83236fb37a32c600598332c"
    },
    "cli_commands": [
-    "as wechatoa article import",
-    "as wechatoa article prepare",
-    "as wechatoa article preview",
-    "as wechatoa article publish",
-    "as wechatoa draft publish"
+    "as wechatoa drafts create",
+    "as wechatoa article",
+    "as wechatoa template",
+    "as wechatoa accounts"
    ]
   },
   {
    "name": "sheaf-workflow",
-   "version": "1.0.11",
+   "version": "1.0.12",
    "path": "skills/sheaf-workflow",
    "minCliVersion": "0.6.38",
    "description": "内容创作编排工作流：收藏→选题→母稿→变体→资产→投递→平台读回核验 sheaf 全链路（含 full-journey 一键脚本；v2 读回核验=wechatoa article import+reconcile 平台快照核对）",
@@ -83,8 +84,8 @@
     "scripts/full-journey.mjs"
    ],
    "sha256": {
-    "SKILL.md": "af377e8d283059b80c2b2c946c98f281d3953171805ac28f4bcabb0a28fe401e",
-    "scripts/full-journey.mjs": "57223d15ef7bd0a3d8af7625529c153b17dfb96cc2ec8481673c9b57793b8b7e"
+    "SKILL.md": "539d92d7e4b6cc0a28ff266069e860c5d8e2cdf0c4c97f660687c12bddf3d4c4",
+    "scripts/full-journey.mjs": "4e3fce5b8243af8e5d902fd0fa32127748688bfb24c34d38c819de0872a7ca7f"
    },
    "cli_commands": [
     "as sheaf captures",
@@ -93,7 +94,9 @@
     "as sheaf variants",
     "as sheaf assets",
     "as sheaf deliveries",
-    "as sheaf skills"
+    "as sheaf skills",
+    "as files upload",
+    "as wechatoa article"
    ]
   },
   {

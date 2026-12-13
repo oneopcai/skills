@@ -1,43 +1,43 @@
 ---
 name: wechatoa-workflow
-version: 1.2.5
-description: "公众号图文发布工作流 skill —— Agent 产出标准含图 Markdown 与封面后，as wechatoa publish 一键发布到草稿箱（服务端模板渲染+封面必传）；需要分步编辑/预览/定版时用 as wechatoa article 命令组，发布统一走 as wechatoa publish 或 article publish --cover。当用户要『发图文到公众号』『一键发布 MD』『排版模板』『预览/发布 revision』时使用本技能。"
+version: 1.2.7
+description: "公众号图文建稿工作流 skill —— Agent 产出标准含图 Markdown 与封面后，as wechatoa drafts create 一键创建草稿（服务端模板渲染+封面必传）；需要分步编辑/预览/定版时用 as wechatoa article 命令组，建稿统一走 as wechatoa drafts create 或 article draft --cover。当用户要『发图文到公众号』『一键建稿 MD』『排版模板』『预览/建稿 revision』时使用本技能。"
 metadata:
   requires:
     bins: ["as"]
     node: ">=22"
-  cliHelp: "as wechatoa publish --help"
+  cliHelp: "as wechatoa drafts create --help"
   projectHome: "https://agentschool.me"
   scopeList:
     - article: 图文文章（list/get 只读查询；MD+assets → 文章 → 不可变 revision；import --cover-logical-path）
     - assets: 配图资产（logicalPath 归一化，MD 图片节点定顺序）
     - preparations: 准备（压缩配图，accepted 异步自动轮询）
     - revisions: 不可变定版（canonical fragment、preview 只读投影）
-    - publish: 发布到公众号草稿箱（幂等键稳定、unknown 不盲重试）
+    - draft: 从定版 revision 创建公众号草稿（幂等键稳定、unknown 不盲重试）
 ---
 
 # Wechatoa 图文文章工作流（Markdown → 公众号草稿箱）
 
-命令来自 npm 包 `@oneopcai/agentschool-cli`（本技能完整命令需 ≥0.6.38（含 article list/get））。
+命令来自 npm 包 `@oneopcai/agentschool-cli`，请使用最新版本（含 article list/get）。
 
-整包安装技能及 `--target` 需 CLI 0.6.40；账户必须是本人可访问的真实公众号，先 `as --json wechatoa accounts verify <accountId>` 确认 `ok=true`。
+账户必须是本人可访问的真实公众号，先 `as --json wechatoa accounts verify <accountId>` 确认 `ok=true`。
 
-**一键发布（主路径）**：`as wechatoa publish <md> --cover <封面图> [--template <模板名>] [--assets <文章根>]`
+**一键创建草稿（主路径）**：`as wechatoa drafts create <md> --cover <封面图> [--template <模板名>] [--assets <文章根>]`
 ——服务端统一端点 markdown 模式：模板渲染 → 配图上传（超 2MB 自动压缩）→ 建稿草稿箱。
 **封面必传**（微信硬性要求；不传直接报错，无任何兜底）。
 
-**HTML 直发**：`as wechatoa publish --file <f.html> --cover <封面图> [--content-images <图...>]`
+**HTML 直发**：`as wechatoa drafts create --file <f.html> --cover <封面图> [--content-images <图...>]`
 ——自有排版 HTML 直入草稿箱；正文图按 HTML 中 `data-wx-image` 占位符顺序与 `--content-images`
 入参顺序对位（超 2MB 服务端自动压缩）。与 `<md>` 互斥。
 
 **分步编排（可选）**：`as wechatoa article import/update/prepare/preview` 建稿-定版-预览，
-`article publish <revisionId> --cover <图>` 发布定版（内部同走统一端点）。
+`article draft <revisionId> --cover <图>` 从定版 revision 创建草稿（内部同走统一端点）。
 **模板管理**：`as wechatoa template list/save/delete/default`——list 动态展示系统模板
 （◆ 段，`--template <名>` 直接引用，不可删除）+ 我的模板（★ 段，save 创建）。
-发布 `--template` 不传用账户默认。
+建稿 `--template` 不传用账户默认。
 
 权限：article 域读写需 `wechatoa.article.read` / `wechatoa.article.write`，
-发布与模板需 `wechatoa.draft.publish` / 模板读写码（403 联系管理员开放）。
+建稿与模板需 `wechatoa.draft.create` / 模板读写码（403 联系管理员开放）。
 
 ## 一、标准含图 Markdown 产出规范（Agent 写稿纪律）
 
@@ -66,8 +66,8 @@ as wechatoa accounts list               # 拿公众号 account-id（UUID）
 # 1. 导入：MD+assets → 文章（配图按 MD 顺序上传；返回 articleId）
 #    幂等：同内容重复 import 复用既有文章（零重复建文）；--force 强制新建
 #    --assets=含 assets/ 子目录的文章根（如 ./my-article 下有 assets/），不是 assets 目录本身
-#    --cover=封面图（CLI ≥0.6.22）：上传为独立资产并设为文章封面——发布时优先使用；
-#    不传 --cover 时发布回退「第一张配图」当封面（用户在意封面就必须显式给 --cover）
+#    --cover=封面图：上传为独立资产并设为文章封面——建稿时优先使用；
+#    不传 --cover 时建稿回退「第一张配图」当封面（用户在意封面就必须显式给 --cover）
 as wechatoa article import draft.md --assets ./my-article --cover cover.png \
   --account-id <UUID> --json
 # → { articleId, title, contentVersion, assets: [{assetId, logicalPath}], coverAssetId }
@@ -85,9 +85,9 @@ as wechatoa article prepare <articleId> --json
 as wechatoa article preview <revisionId> --json
 # → { htmlPath }   # 浏览器打开核对图文顺序与排版
 
-# 5. 发布：revision → 公众号草稿箱（缺省键按 accountId+revisionId+intent
+# 5. 建稿：revision → 公众号草稿箱（缺省键按 accountId+revisionId+intent
 #    确定性派生——同语义同键，换账号/换 intent 自动换键）
-as wechatoa article publish <revisionId> --account-id <UUID> \
+as wechatoa article draft <revisionId> --account-id <UUID> \
   --intent-id <业务意图> --json
 # → { action, mediaId, operationId, verify: { status: "matched" } }
 ```
@@ -111,15 +111,19 @@ as wechatoa article publish <revisionId> --account-id <UUID> \
 
 | 场景 | 行为 |
 |---|---|
-| publish 网络中断 | **结果未知 ≠ 失败**：不盲重试。缺省键按 accountId+revisionId+intent 确定性派生——换账号自动换键；重跑同一命令（同账号同 revision 同 intent）即同键重放原结果、不重复建稿；或到 mp.weixin.qq.com 草稿箱核对 |
+| drafts create/article draft 网络中断 | **结果未知 ≠ 失败**：不盲重试。缺省键按 accountId+revisionId+intent 确定性派生——换账号自动换键；重跑同一命令（同账号同 revision 同 intent）即同键重放原结果、不重复建稿；或到 mp.weixin.qq.com 草稿箱核对 |
 | 自定义幂等键 | `--idempotency-key` 重试必须沿用同一键；同键+同意图+同载荷才重放（异意图/异载荷 409） |
 | update 409 | 版本冲突=不覆盖；省略 `--base-version` 重跑（自动取服务端最新） |
 | prepare failed | 带 failure_code/failure_message；修 MD 后重新 prepare（旧 revision 不可变不受影响） |
 | 配图同名 | logicalPath 是完整归一化路径（`assets/a/x.png` ≠ `assets/b/x.png`），**不按 basename 猜**；封面独立命名 `assets/cover-<原名>`，与 MD 引用同名冲突前置拒绝 |
-| revision 不可变 | 改稿=新 revision；publish 永远针对指定 revisionId |
-| 封面 | **发布必传**（publish/article publish 的 --cover；微信硬性要求）——纯文字文章也必须给封面，无兜底 |
-| 配图/封面超 2MB | 微信素材库图片硬限 2MB——正文图与封面超限时**服务端自动压缩**（正文 wechat-content / 封面 wechat-cover 预设，CLI ≥0.6.22 发布结果逐张/逐张提示「🗜 已压缩 X → Y」）；压缩失败/服务不可达按 502/503、凭据链未放行按 403 报错，不静默降级 |
+| revision 不可变 | 改稿=新 revision；article draft 永远针对指定 revisionId |
+| 封面 | **建稿必传**（drafts create/article draft 的 --cover；微信硬性要求）——纯文字文章也必须给封面，无兜底 |
+| 配图/封面超 2MB | 微信素材库图片硬限 2MB——正文图与封面超限时**服务端自动压缩**（正文 wechat-content / 封面 wechat-cover 预设，建稿结果逐张/逐张提示「🗜 已压缩 X → Y」）；压缩失败/服务不可达按 502/503、凭据链未放行按 403 报错，不静默降级 |
 
 ## 五、与 sheaf 工作流的关系
 
-sheaf-workflow（收藏→选题→变体→投递建稿）面向**多账号变体投递**，建稿走
+sheaf-workflow（收藏→选题→变体→投递建稿）面向**多账号变体投递**，交稿走
+`as wechatoa article import`（终稿 MD+图集建文+资产上传）；创建草稿是其后的独立动作
+（`as wechatoa article prepare` → `as wechatoa article draft`）。本技能面向**单篇图文文章的
+MD 全生命周期**（导入/编辑/预览/建稿）。两者共享 wechatoa 账号与草稿箱，按需
+选用：变体矩阵走 sheaf，单篇图文走本技能（一键 `as wechatoa drafts create`，或分步 article）。
