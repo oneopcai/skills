@@ -11,10 +11,10 @@ Agent skills for the [AgentSchool](https://agentschool.me) platform — teach yo
 **前置**：安装 CLI（Node.js ≥ 22）
 
 ```bash
-npm install -g @oneopcai/agentschool-cli
+npm install -g @oneopcai/agentschool-cli@latest
 ```
 
-完整技能命令要求 CLI ≥0.6.72；整包安装及 `--target` 要求 CLI ≥0.6.40，推荐使用 0.6.72 或更新版。先用 `as --version` 检查，CLI 包与本仓技能分别发布。
+AgentSchool CLI 默认使用**最新版本**：当前 CLI 不是最新版本时，`as skills install` / `as skills update` / `as tools install` / `as tools update` 只提示升级、不拦截安装。CLI 包与本仓技能分别发布。
 
 **方式一：AgentSchool CLI（推荐，国内源优先）**
 
@@ -40,7 +40,7 @@ npx skills add https://gitee.com/oneopcai/skills --all -g
 
 ## Tools（第一方二进制工具）
 
-CLI ≥0.6.72 提供 `as tools`，按本仓根目录 [tools.json](tools.json) 选择平台资产、校验 SHA-256 并安装到 `~/.agentschool/tools/<name>/<version>`：
+`as tools` 由最新版本的 CLI 提供（没有 `as tools` 命令时先把 CLI 升级到最新版本），按本仓根目录 [tools.json](tools.json) 选择平台资产、校验 SHA-256 并安装到 `~/.agentschool/tools/<name>/<version>`：
 
 ```bash
 as tools list
@@ -64,7 +64,7 @@ as tools doctor
 
 ## Version compatibility
 
-每个 skill 的版本记录在 [skills.json](skills.json)。`minCliVersion` 是可选的「建议最低 CLI 版本」：CLI ≥0.6.72 在当前版本更低时只提示升级、不拦截安装；不要求特定版本的 skill（如 `oneopcai-douyin`）不设门槛。请保持 CLI 为最新版本。
+每个 skill 的版本记录在 [skills.json](skills.json)；CLI 的最新发布版本记录在 `skills.json` 与 `tools.json` 顶层的 `latestCliVersion`（每次 CLI 发版后更新）。当前 CLI 不是最新版本时只提示升级到最新版本、不拦截安装，请保持 CLI 为最新版本。skill 条目上的 `minCliVersion` 仅为兼容旧版 CLI 保留，不要求特定 CLI 版本的 skill（如 `oneopcai-douyin`）写 `"0.0.0"`。
 
 ## Mirrors
 

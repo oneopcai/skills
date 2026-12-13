@@ -21,7 +21,7 @@ metadata:
 
 # AgentSchool CLI skill
 
-本技能完整命令最低要求 CLI 0.6.72（默认微信扫码登录、`as skills install oneopcai-douyin` 外部源分发、`as tools` 第一方工具安装）；整包安装技能及 `--target` 需 CLI 0.6.40。
+请使用**最新版本**的 AgentSchool CLI（`npm install -g @oneopcai/agentschool-cli@latest`）——默认微信扫码登录、`as skills install oneopcai-douyin` 外部源分发、`as tools` 第一方工具安装都在最新版本里。CLI 不是最新版本时，`as skills install` / `as skills update` / `as tools install` / `as tools update` 只提示升级、不拦截，旧版本仍可继续使用；`as doctor` 的「as 是否最新版本」一项给出结论和升级命令。
 
 CLI 命令来自 npm 包 `@oneopcai/agentschool-cli`；本技能内容来自公开仓 oneopcai/skills，经 `as skills install` 拉取，不随 npm 包分发。本技能帮助 Agent 使用已安装的 `as` 命令查询能力并调用业务 API。
 

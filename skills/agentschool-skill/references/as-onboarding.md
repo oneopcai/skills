@@ -27,15 +27,18 @@ as auth login --email <邮箱> --code <6位验证码>
 
 首次使用请走微信扫码；登录后可用 `as auth email bind --email <邮箱>` 绑定邮箱，之后才可用邮箱验证码登录。绑定邮箱需要 Agently Mail 邮箱在可用状态；不绑定不影响微信登录和使用。
 
-## 2. 安装 CLI（未装或过低才装）
+## 2. 安装 CLI（装最新版本）
+
+AgentSchool CLI 默认使用最新版本。没装时、或 `as doctor` 的「as 是否最新版本」为 WARN 时，用同一条命令安装或升级：
 
 ```bash
 as --version
-# 命令不存在或版本低于 0.6.72 时：
-npm install -g @oneopcai/agentschool-cli
+npm install -g @oneopcai/agentschool-cli@latest
 ```
 
-需要 Node.js >= 22。`as tools` 需要 CLI >= 0.6.72。安装后提供 `as` 和 `agentschool` 两个命令名。
+需要 Node.js >= 22。安装后提供 `as` 和 `agentschool` 两个命令名。
+
+Agent 判断是否最新：`as doctor --json` 里 `name` 为 `as 是否最新版本` 的项，`status` 为 `warn` 时执行 `detail` 里的升级命令。不是最新版本时 `as skills install` / `as skills update` / `as tools install` / `as tools update` 只提示升级、不拦截，旧版本仍可继续使用。
 
 ## 3. 安装核心 skill
 
@@ -53,7 +56,7 @@ as skills install oneopcai-douyin      # 抖音玩法（独立仓）
 
 ## 5. 安装第一方工具（可选）
 
-`as skills install` 只装 skill，不装二进制工具。第一方桌面工具用 `as tools`（需 CLI >= 0.6.72）：
+`as skills install` 只装 skill，不装二进制工具。第一方桌面工具用 `as tools`（没有 `as tools` 命令说明 CLI 太旧，按第 2 节升级到最新版本）：
 
 ```bash
 as tools list                              # 远端清单 + 本机状态（--json 机器可读）

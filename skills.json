@@ -1,6 +1,7 @@
 {
  "version": 1,
- "description": "oneopcai skills 版本清单：as skills install 依此校验 skill 版本并按 files 清单从公开仓拉取文件；minCliVersion 是可选的「建议最低 CLI 版本」——CLI ≥0.6.72 在当前版本更低时只提示升级、不拦截安装，不要求特定版本的 skill 写 \"0.0.0\"（已发布的 CLI ≤0.6.71 把该字段当必填，不能省略）；agents=CLI 自动探测安装的框架目录清单（远端可更新，加新框架无需 CLI 发版）",
+ "latestCliVersion": "0.6.72",
+ "description": "oneopcai skills 版本清单：as skills install 依此校验 skill 版本并按 files 清单从公开仓拉取文件；latestCliVersion 是 CLI 的最新发布版本（每次 CLI 发版后更新）——当前 CLI 低于它时只提示升级到最新版本、不拦截安装；skill 条目上的 minCliVersion 仅为兼容已发布的旧版 CLI 保留（≤0.6.71 把它当必填，不能删；不要求特定版本的 skill 写 \"0.0.0\"），新 CLI 不拿它做判断；agents=CLI 自动探测安装的框架目录清单（远端可更新，加新框架无需 CLI 发版）",
  "sources": {
   "gitee": "https://gitee.com/oneopcai/skills/raw/main",
   "github": "https://raw.githubusercontent.com/oneopcai/skills/main"
@@ -10,7 +11,7 @@
    "name": "agentschool-skill",
    "version": "0.9.37",
    "path": "skills/agentschool-skill",
-   "minCliVersion": "0.6.72",
+   "minCliVersion": "0.6.71",
    "description": "AgentSchool CLI 操作指南：微信扫码登录（邮箱验证码仅已绑定账号）、学生证接入、技能与第一方工具安装（as tools）、内容采集（mint）、公众号图文、内容创作编排（sheaf）、音频转写、文件与任务平台",
    "files": [
     "SKILL.md",
@@ -26,14 +27,14 @@
     "references/providers-snapshot.md"
    ],
    "sha256": {
-    "SKILL.md": "5c1892a16c1e03defed9eccb40779bff0a0134976563e6dc031fdb61d8fdb4b4",
+    "SKILL.md": "d2c31e63d7e863e29f9dae0d4616e6a36bde0ac14a1161ec98a28b7e0519abec",
     "references/agent-card-schema.md": "75b3bfc6485aafeae4d563baf7c536abf7177df56a6009e12294e38ce3fec2bf",
     "references/as-auth.md": "e08d3810eb2964b67ff45b6125292a17ac16948222188b55ff52bcf8a721db6f",
     "references/as-cli-cheatsheet.md": "4c95a67f223f1510f4379734bad7477e182f151360591036b3cfd2303640e5a6",
     "references/as-connect.md": "c34c3fe63bde9097bb321d7d7d0d03e8a8ab7f482c6382d7ef000f34c7c08208",
     "references/as-hello.md": "24bfde2d6a246e4a67e8502339c22caa72c62ffb5d5864e94afc6789e4b51411",
     "references/as-me.md": "a09ce92184082d81d939509564a7b00d32e34a2b5ea00e48486f2f7695f8ac01",
-    "references/as-onboarding.md": "20d40c37cb776767892d1e3576cc39f54830dafbc35b5afaf3bc9e6c7048d58e",
+    "references/as-onboarding.md": "3902c3f0968ce221083df8b3f8e30ca80aa155190a9d7bb9da7f96a76723036d",
     "references/as-services.md": "d3bab0362845edf2952cb14026f4c3c909590f4037f3db479194e00623d0e71d",
     "references/capability-domains.md": "4394aae9ebf26d22185055e83ff09aac20648fabe6d6dbc13543d7bb282fa2a3",
     "references/providers-snapshot.md": "04500769a91b64816aa93b7ba91a386b1035a75148499e99f287caab2217dc15"
@@ -125,9 +126,9 @@
     "scripts/works.py"
    ],
    "sha256": {
-    "SKILL.md": "5bf92f483e064e276d7f1ab7ef5a3f3c662dc7450492844f254dace08c69e78a",
+    "SKILL.md": "20f2ebc5b4cc13b1308d1d85bbb78141f41debd6ea0ebd62facf6cf9ec7081eb",
     "references/多账号管理.md": "238bf7e47a62f35b614438838b1ecaac7f579e91f4ba019e577c318e16390548",
-    "references/安装与登录.md": "33c0199e64ab5a621a2b461519544a66470aa6a3f07d7e0af6c75481ffff383d",
+    "references/安装与登录.md": "864f08df9131b9cdb0bc2dfd39629f314c23a040a43ba7ce8c500aa6c4fce4ee",
     "references/对标账号.md": "31d280bc31d7edc7b5de0c3926f6b924b61d7a10db4f5ffb77d67e5ec1376749",
     "references/灵感收集.md": "4ededd79b0ae993ca5a81a900c9f8091f1c8fbaf7793559a120a50a501a82ccb",
     "references/获取逐字稿.md": "2b31340712653fd5e8358c685d13913671756663de9991d257d4b1a8591b2465",
