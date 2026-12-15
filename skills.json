@@ -101,7 +101,7 @@
   },
   {
    "name": "oneopcai-douyin",
-   "version": "1.0.7",
+   "version": "1.0.8",
    "path": "",
    "minCliVersion": "0.0.0",
    "description": "抖音内容运营与 AI 学习工作台：账号诊断、运营复盘、对标拆解、灵感收集、逐字稿、多账号管理（独立仓外部源）",
@@ -114,6 +114,7 @@
     "references/多账号管理.md",
     "references/安装与登录.md",
     "references/对标账号.md",
+    "references/收藏增量扫描.md",
     "references/灵感收集.md",
     "references/获取逐字稿.md",
     "references/账号诊断.md",
@@ -125,15 +126,18 @@
     "scripts/douyin-account.py",
     "scripts/favorites.py",
     "scripts/import_profile.py",
+    "scripts/scan_new_favorites.py",
     "scripts/test_favorites_empty_page.py",
+    "scripts/test_scan_new_favorites.py",
     "scripts/works.py"
    ],
    "sha256": {
-    "SKILL.md": "ca91aef289ff809b3cc571f9b1ba6fd4344f114b712ac75d1a2f769e324ebc8e",
+    "SKILL.md": "a3589192548ed11502c3b7a309b1776001a2776afe79a2c1a87adc6816690cf0",
     "references/多账号管理.md": "238bf7e47a62f35b614438838b1ecaac7f579e91f4ba019e577c318e16390548",
     "references/安装与登录.md": "864f08df9131b9cdb0bc2dfd39629f314c23a040a43ba7ce8c500aa6c4fce4ee",
     "references/对标账号.md": "31d280bc31d7edc7b5de0c3926f6b924b61d7a10db4f5ffb77d67e5ec1376749",
-    "references/灵感收集.md": "4ededd79b0ae993ca5a81a900c9f8091f1c8fbaf7793559a120a50a501a82ccb",
+    "references/收藏增量扫描.md": "ea614a4a8b89f8f9d32eb67be109f282a585e89808495e77dd09e74114042fd9",
+    "references/灵感收集.md": "510dd454066b0f866b6cf36dafb5a48326630d5acab54ff036bd445b9f7cc49c",
     "references/获取逐字稿.md": "c42d29f626b31a8f047ffb00a2af3115d77364c3da4c1543ad0ad89773e2a5f1",
     "references/账号诊断.md": "d9a7442df6b8ec26ac1b98d7ddbf6404fcf85533d6da30d456dae7edbb04d357",
     "experience/经验.md": "8d49a4dd6dff9d8942627870905040d5da7004beee307c443a69b43d28e5b46d",
@@ -144,7 +148,9 @@
     "scripts/douyin-account.py": "d5673286a899ac6fa97cda7dcd78cfe457a39f7027af16af76c67e8f1236c414",
     "scripts/favorites.py": "9bfe53584593d24991a54dee5a409702cde668660412462ac4af8ac5af50f4ce",
     "scripts/import_profile.py": "d02153c13ccafcf5ca117cf1c0f2196bba2d07bc2fa8ae801531304a7218cbbe",
+    "scripts/scan_new_favorites.py": "20361f8b301054f12026a53eea9ff00301e230576e0930e75c16a6248b6b098e",
     "scripts/test_favorites_empty_page.py": "ed276ae5207bd19f7947373c6ea3ad56722a5ae01f4e8b942b157955698497e5",
+    "scripts/test_scan_new_favorites.py": "37fb904f7b198bfbedb91484f88a0ba07eeea0e1e963dbf339c4a2a463ab5846",
     "scripts/works.py": "0b6e443b0325b3c529de3b2be5aeb64735e19eabb9b2c32a02482af03d756f14"
    },
    "cli_commands": []
